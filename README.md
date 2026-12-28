@@ -7,10 +7,19 @@ PWA para cálculo de medidas de portas, dobradiças e gavetas para móveis.
 - Portas embutidas ou sobrepostas;
 - folgas, sobreposições, MDF, caneco e distribuição sugerida de dobradiças;
 - gavetas com cálculo separado da caixa e da frente;
+- abas, cálculo automático e validação de combinações inviáveis;
+- persistência local, presets nomeados e exportação/importação JSON;
+- status offline e aviso de atualização do PWA;
 - exportação das medidas por área de transferência;
 - impressão;
 - funcionamento offline após o primeiro carregamento;
 - instalação como aplicativo em navegadores compatíveis.
+
+## Testes
+
+```bash
+node --test tests/calculations.test.mjs
+```
 
 ## Executar localmente
 
