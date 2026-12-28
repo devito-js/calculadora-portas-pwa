@@ -33,19 +33,19 @@
     </section>
 
     <nav class="tabs" aria-label="Calculadoras">
-      <button type="button" class="tab active" data-tab="doors" aria-selected="true">Portas</button>
+      <button type="button" class="tab active" data-tab="doorsPanel" aria-selected="true">Portas</button>
       <button type="button" class="tab" data-tab="drawers" aria-selected="false">Gavetas</button>
       <button type="button" class="tab" data-tab="notes" aria-selected="false">Observações</button>
     </nav>
 
     <main>
-      <section id="doors" class="tab-panel active" role="tabpanel">
+      <section id="doorsPanel" class="tab-panel active" role="tabpanel">
         <section class="card">
           <h2>Medidas do vão</h2>
           <div class="grid">
             <div class="field"><label for="width">Largura total (mm)</label><input id="width" type="number" min="1" step="0.5" value="900"></div>
             <div class="field"><label for="height">Altura total (mm)</label><input id="height" type="number" min="1" step="0.5" value="645"></div>
-            <div class="field"><label for="doors">Quantidade de portas</label><input id="doors" type="number" min="1" max="20" step="1" value="2"></div>
+            <div class="field"><label for="doorQty">Quantidade de portas</label><input id="doorQty" type="number" min="1" max="20" step="1" value="2"></div>
             <div class="field"><label for="mount">Instalação</label><select id="mount"><option value="inset" selected>Embutida</option><option value="overlay">Sobreposta</option></select></div>
             <div class="field"><label for="thickness">Espessura do MDF (mm)</label><select id="thickness"><option>15</option><option selected>18</option><option>25</option></select></div>
           </div>

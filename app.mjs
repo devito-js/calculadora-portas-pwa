@@ -1,7 +1,7 @@
 import {calculateDoors,calculateDrawers,formatNumber} from './calculations.mjs';
 
 const $=id=>document.getElementById(id);
-const doorIds=['width','height','doors','mount','thickness','side','center','top','bottom','cup','k','hinges','endDistance'];
+const doorIds=['width','height','doorQty','mount','thickness','side','center','top','bottom','cup','k','hinges','endDistance'];
 const drawerIds=['drawerWidth','drawerHeight','drawerDepth','drawerQty','drawerBoard','drawerBoxHeight','slideClearance','frontMount','frontSideGap','frontGap','frontTopGap','frontOverlap','drawerBottomMode','grooveDepth'];
 const allIds=[...doorIds,...drawerIds,'projectName'];
 const presetsKey='calculadora-moveis-presets-v1';
@@ -25,7 +25,7 @@ function loadState(){
 }
 
 function doorInput(){
-  return {width:number('width'),height:number('height'),doors:number('doors'),mount:$('mount').value,side:number('side'),center:number('center'),top:number('top'),bottom:number('bottom'),cup:number('cup'),k:number('k'),hinges:number('hinges'),endDistance:number('endDistance')};
+  return {width:number('width'),height:number('height'),doors:number('doorQty'),mount:$('mount').value,side:number('side'),center:number('center'),top:number('top'),bottom:number('bottom'),cup:number('cup'),k:number('k'),hinges:number('hinges'),endDistance:number('endDistance')};
 }
 function updateMountLabels(){
   const overlay=$('mount').value==='overlay';
@@ -124,7 +124,7 @@ async function copyText(text,button){try{await navigator.clipboard.writeText(tex
 $('copyDoors').addEventListener('click',()=>copyText($('doorCutList').textContent,$('copyDoors')));
 $('copyDrawers').addEventListener('click',()=>copyText($('drawerCutList').textContent,$('copyDrawers')));
 $('printDoors').addEventListener('click',()=>window.print());$('printDrawers').addEventListener('click',()=>window.print());
-const doorDefaults={width:900,height:645,doors:2,mount:'inset',thickness:18,side:2,center:2,top:2,bottom:2,cup:35,k:5,hinges:3,endDistance:100};
+const doorDefaults={width:900,height:645,doorQty:2,mount:'inset',thickness:18,side:2,center:2,top:2,bottom:2,cup:35,k:5,hinges:3,endDistance:100};
 const drawerDefaults={drawerWidth:500,drawerHeight:300,drawerDepth:450,drawerQty:1,drawerBoard:15,drawerBoxHeight:120,slideClearance:12.5,frontMount:'inset',frontSideGap:2,frontGap:2,frontTopGap:2,frontOverlap:15,drawerBottomMode:'under',grooveDepth:8};
 $('resetDoors').addEventListener('click',()=>{Object.entries(doorDefaults).forEach(([id,value])=>$(id).value=value);updateAll();toast('Valores de portas restaurados');});
 $('resetDrawers').addEventListener('click',()=>{Object.entries(drawerDefaults).forEach(([id,value])=>$(id).value=value);updateAll();toast('Valores de gavetas restaurados');});
