@@ -21,12 +21,17 @@
       </div>
       <button type="button" id="installApp" class="button secondary hidden">Instalar app</button>
     </header>
+    <div id="updateBanner" class="update-banner hidden" role="status">
+      <span>Nova versão disponível.</span>
+      <button type="button" id="applyUpdate" class="button">Atualizar agora</button>
+    </div>
 
     <section class="project-bar" aria-label="Projeto atual">
       <label for="projectName">Projeto</label>
       <input id="projectName" value="Sem nome">
       <button type="button" id="savePreset" class="button secondary">Salvar preset</button>
       <select id="presetList" aria-label="Presets salvos"><option value="">Presets</option></select>
+      <select id="historyList" aria-label="Projetos recentes"><option value="">Recentes</option></select>
       <button type="button" id="exportConfig" class="icon-button" title="Exportar configuração" aria-label="Exportar configuração">↓</button>
       <button type="button" id="importConfig" class="icon-button" title="Importar configuração" aria-label="Importar configuração">↑</button>
       <input id="importFile" type="file" accept="application/json" hidden>

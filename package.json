@@ -1,0 +1,28 @@
+{
+  "name": "calculadora-portas",
+  "version": "1.0.0",
+  "description": "PWA para cálculo de medidas de portas, dobradiças e gavetas para móveis.",
+  "main": "sw.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test tests/calculations.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devito-js/calculadora-portas-pwa.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/devito-js/calculadora-portas-pwa/issues"
+  },
+  "homepage": "https://github.com/devito-js/calculadora-portas-pwa#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

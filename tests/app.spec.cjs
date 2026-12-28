@@ -1,0 +1,29 @@
+const {test,expect}=require('@playwright/test');
+
+test('calcula portas e navega para gavetas',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('#doorW')).toHaveText('447 mm');
+  await expect(page.locator('#doorH')).toHaveText('641 mm');
+  await page.getByRole('button',{name:'Gavetas'}).click();
+  await expect(page.locator('#drawers')).toBeVisible();
+  await expect(page.locator('#drawerOuterW')).toHaveText('475 mm');
+  await expect(page.locator('#drawerFrontW')).toHaveText('496 mm');
+});
+
+test('valida combinação impossível',async({page})=>{
+  await page.goto('/');
+  await page.locator('#doorQty').fill('20');
+  await page.locator('#width').fill('100');
+  await page.getByText('Folgas e sobreposições',{exact:true}).click();
+  await page.locator('#side').fill('40');
+  await expect(page.locator('#doorErrors')).not.toBeEmpty();
+});
+
+test('layout móvel e abas estão acessíveis',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  await expect(page.getByRole('navigation',{name:'Calculadoras'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Portas'})).toHaveAttribute('aria-selected','true');
+  await page.getByRole('button',{name:'Gavetas'}).click();
+  await expect(page.getByRole('button',{name:'Gavetas'})).toHaveAttribute('aria-selected','true');
+});

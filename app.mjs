@@ -6,6 +6,7 @@ const drawerIds=['drawerWidth','drawerHeight','drawerDepth','drawerQty','drawerB
 const allIds=[...doorIds,...drawerIds,'projectName'];
 const presetsKey='calculadora-moveis-presets-v1';
 const stateKey='calculadora-moveis-state-v1';
+const historyKey='calculadora-moveis-history-v1';
 
 function number(id){return Number($(id).value);}
 function toast(message){
@@ -16,7 +17,28 @@ function saveState(){
   const state={};
   allIds.forEach(id=>state[id]=$(id).value);
   localStorage.setItem(stateKey,JSON.stringify(state));
+  recordHistory();
 }
+function readHistory(){try{return JSON.parse(localStorage.getItem(historyKey)||'[]');}catch{return[];}}
+function recordHistory(){
+  const name=$('projectName')?.value.trim();
+  if(!name||name==='Sem nome')return;
+  const history=readHistory().filter(item=>item.name!==name);
+  history.unshift({name,values:Object.fromEntries(allIds.map(id=>[id,$(id)?.value]))});
+  localStorage.setItem(historyKey,JSON.stringify(history.slice(0,8)));
+  refreshHistory();
+}
+function refreshHistory(){
+  const list=$('historyList');if(!list)return;
+  list.innerHTML='<option value="">Recentes</option>';
+  readHistory().forEach(item=>list.add(new Option(item.name,item.name)));
+}
+$('historyList')?.addEventListener('change',()=>{
+  const item=readHistory().find(entry=>entry.name===$('historyList').value);
+  if(!item)return;
+  Object.entries(item.values).forEach(([id,value])=>{if($(id))$(id).value=value;});
+  updateAll();toast(`Projeto “${item.name}” carregado`);
+});
 function loadState(){
   try{
     const state=JSON.parse(localStorage.getItem(stateKey)||'{}');
@@ -134,15 +156,24 @@ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();def
 $('installApp').addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installApp').classList.add('hidden');});
 window.addEventListener('appinstalled',()=>{$('installApp').classList.add('hidden');toast('App instalado');});
 
+let waitingWorker;
+function showUpdate(worker){waitingWorker=worker;$('updateBanner').classList.remove('hidden');}
+$('applyUpdate').addEventListener('click',()=>{waitingWorker?.postMessage({type:'SKIP_WAITING'});});
+window.addEventListener('controllerchange',()=>window.location.reload());
+
 function updateOnlineStatus(){ $('offlineStatus').textContent=navigator.onLine?'':'Você está offline'; }
 window.addEventListener('online',updateOnlineStatus);window.addEventListener('offline',updateOnlineStatus);
 if('serviceWorker' in navigator){
   window.addEventListener('load',async()=>{
     try{
       const registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
-      registration.addEventListener('updatefound',()=>toast('Atualização do app disponível'));
+      if(registration.waiting)showUpdate(registration.waiting);
+      registration.addEventListener('updatefound',()=>{
+        const worker=registration.installing;
+        worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)showUpdate(worker);});
+      });
     }catch(error){console.error('Não foi possível registrar o service worker:',error);}
   });
 }
 
-loadState();refreshPresets();updateAll();updateOnlineStatus();
+loadState();refreshPresets();refreshHistory();updateAll();updateOnlineStatus();
