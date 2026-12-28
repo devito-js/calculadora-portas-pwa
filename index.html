@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172033"><meta name="description" content="Calculadora de medidas de portas, dobradiças e gavetas para móveis.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Calculadora de Móveis</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1422;--panel:#182236;--panel2:#202d45;--text:#f4f6fb;--muted:#aab6ca;--line:#34435e;--accent:#7dd3fc;--good:#86efac}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111b2d,#0b1020 65%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}.wrap{max-width:760px;margin:auto;padding:22px 16px 48px}.head{display:flex;gap:12px;align-items:center;margin-bottom:20px}.head-main{display:flex;gap:12px;align-items:center;flex:1}.head-actions{margin-left:auto}.logo{width:46px;height:46px;border-radius:14px;background:#243b57;display:grid;place-items:center;font-size:25px}.head h1{font-size:22px;margin:0}.head p{margin:3px 0 0;color:var(--muted);font-size:13px}.card{background:rgba(24,34,54,.96);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 28px #0002}.card h2{font-size:16px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;color:var(--muted)}input,select{width:100%;min-height:46px;border:1px solid #465875;border-radius:11px;background:#101a2b;color:var(--text);padding:10px 12px;font:inherit}input:focus,select:focus{outline:2px solid var(--accent);border-color:transparent}.hint{font-size:12px;color:var(--muted);line-height:1.45}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.result{background:#101a2b;border:1px solid var(--line);border-radius:14px;padding:14px}.result strong{display:block;color:var(--good);font-size:25px;font-variant-numeric:tabular-nums}.result span{font-size:12px;color:var(--muted)}.result.wide{grid-column:1/-1}.formula{background:#101a2b;border-radius:12px;padding:12px;font-size:13px;color:#d9e5f6;line-height:1.6}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:12px;padding:12px 16px;font:600 14px system-ui;cursor:pointer;background:var(--accent);color:#082033}button.secondary{background:#2a3953;color:var(--text);border:1px solid var(--line)}.warning{border-left:3px solid #fbbf24;padding:10px 12px;background:#3a2c16;border-radius:8px;color:#fce7b2;font-size:13px;line-height:1.5}.small{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}@media(max-width:420px){.wrap{padding:16px 12px 36px}.card{padding:15px}.head h1{font-size:20px}.head-actions{width:100%}.head-actions button{width:100%}.head{flex-wrap:wrap}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="head"><div class="head-main"><div class="logo">📐</div><div><h1>Calculadora de Móveis</h1><p>Portas • Dobradiças • Gavetas</p></div></div><div class="head-actions"><button type="button" id="installApp" class="secondary hidden">Instalar app</button></div></header>
+<section class="card"><h2>1. Medidas do vão (mm)</h2><div class="grid">
+<div class="field"><label for="width">Largura total</label><input id="width" type="number" min="1" step="0.5" value="900"></div>
+<div class="field"><label for="height">Altura total</label><input id="height" type="number" min="1" step="0.5" value="645"></div>
+<div class="field"><label for="doors">Quantidade de portas</label><input id="doors" type="number" min="1" max="20" step="1" value="2"></div>
+<div class="field"><label for="mount">Instalação das portas</label><select id="mount"><option value="inset" selected>Embutida</option><option value="overlay">Sobreposta</option></select></div>
+<div class="field"><label for="thickness">Espessura do MDF</label><select id="thickness"><option>15</option><option selected>18</option><option>25</option></select></div>
+</div></section>
+<section class="card"><h2 id="clearanceTitle">2. Folgas e sobreposições</h2><div class="grid">
+<div class="field"><label id="sideLabel" for="side">Folga em cada lateral</label><input id="side" type="number" min="0" step="0.5" value="2"></div>
+<div class="field"><label for="center">Folga entre portas</label><input id="center" type="number" min="0" step="0.5" value="2"></div>
+<div class="field"><label id="topLabel" for="top">Folga superior</label><input id="top" type="number" min="0" step="0.5" value="2"></div>
+<div class="field"><label id="bottomLabel" for="bottom">Folga inferior</label><input id="bottom" type="number" min="0" step="0.5" value="2"></div>
+</div><p class="hint" id="clearanceHint">Em portas embutidas, as folgas laterais e verticais são descontadas do vão. A folga entre portas é aplicada entre cada par.</p></section>
+<section class="card"><h2>3. Dobradiça caneco</h2><div class="grid">
+<div class="field"><label for="cup">Diâmetro do caneco (mm)</label><select id="cup"><option selected>35</option><option>26</option></select></div>
+<div class="field"><label for="k">K — borda da porta até a borda do furo (mm)</label><input id="k" type="number" min="3" max="8" step="0.5" value="5"></div>
+<div class="field"><label for="hinges">Dobradiças por porta</label><select id="hinges"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+<div class="field"><label for="endDistance">Centro da dobradiça até topo/base (mm)</label><input id="endDistance" type="number" min="50" step="5" value="100"></div>
+</div><p class="hint">K é a distância entre a borda da porta e a borda mais próxima do furo do caneco. O valor deve respeitar a ficha técnica da dobradiça escolhida.</p></section>
+<section class="card"><h2>Resultado — medidas de corte</h2><div class="results">
+<div class="result"><strong id="doorW">447 mm</strong><span>Largura de cada porta</span></div>
+<div class="result"><strong id="doorH">641 mm</strong><span>Altura de cada porta</span></div>
+<div class="result"><strong id="centerHole">22,5 mm</strong><span>Centro do caneco a partir da borda lateral</span></div>
+<div class="result"><strong id="holeDepth">—</strong><span>Profundidade do furo: conferir fabricante</span></div>
+<div class="result wide"><strong id="hingeCount">6</strong><span>Total de dobradiças para o conjunto</span></div>
+</div><div style="margin-top:12px" class="formula" id="hingePositions">Posições verticais das dobradiças: —</div>
+<div class="actions"><button type="button" id="recalculateDoors">↻ Atualizar valores</button><span class="small" id="doorUpdateStatus" aria-live="polite">Altere as medidas e toque em atualizar.</span><button id="copy">Copiar medidas</button><button class="secondary" id="reset">Restaurar exemplo</button><button class="secondary" id="print">Imprimir</button></div></section>
+
+<section class="card" id="drawerCalculator"><h2>4. Calculadora de gavetas</h2>
+<p class="hint">Informe o vão do módulo e as características da corrediça. O cálculo separa a caixa da gaveta da frente (falsa frente).</p>
+<div class="grid">
+<div class="field"><label for="drawerWidth">Largura do vão (mm)</label><input id="drawerWidth" type="number" min="1" step="0.5" value="500"></div>
+<div class="field"><label for="drawerHeight">Altura disponível do vão (mm)</label><input id="drawerHeight" type="number" min="1" step="0.5" value="300"></div>
+<div class="field"><label for="drawerDepth">Profundidade desejada da caixa (mm)</label><input id="drawerDepth" type="number" min="1" step="1" value="450"></div>
+<div class="field"><label for="drawerQty">Quantidade de gavetas empilhadas</label><input id="drawerQty" type="number" min="1" max="12" step="1" value="1"></div>
+<div class="field"><label for="drawerBoard">Espessura do MDF da caixa (mm)</label><select id="drawerBoard"><option>12</option><option selected>15</option><option>18</option></select></div>
+<div class="field"><label for="slideClearance">Folga da corrediça por lado (mm)</label><input id="slideClearance" type="number" min="0" step="0.5" value="12.5"></div>
+<div class="field"><label for="frontMount">Instalação da frente</label><select id="frontMount"><option value="inset" selected>Embutida</option><option value="overlay">Sobreposta</option></select></div>
+<div class="field"><label for="frontSideGap">Folga lateral da frente (mm)</label><input id="frontSideGap" type="number" min="0" step="0.5" value="2"></div>
+<div class="field"><label for="frontGap">Folga entre frentes (mm)</label><input id="frontGap" type="number" min="0" step="0.5" value="2"></div>
+<div class="field"><label for="frontTopGap">Folga superior/inferior (mm)</label><input id="frontTopGap" type="number" min="0" step="0.5" value="2"></div>
+<div class="field"><label for="frontOverlap">Sobreposição da frente por borda (mm)</label><input id="frontOverlap" type="number" min="0" step="0.5" value="15"></div>
+<div class="field"><label for="drawerBottomMode">Montagem do fundo</label><select id="drawerBottomMode"><option value="under" selected>Fundo aplicado por baixo</option><option value="groove">Fundo em canaleta</option></select></div>
+<div class="field" id="grooveField"><label for="grooveDepth">Profundidade da canaleta (mm)</label><input id="grooveDepth" type="number" min="1" step="0.5" value="8"></div>
+</div>
+<p class="hint">A folga da corrediça é por lado. 12,5 mm é um valor comum em muitas corrediças telescópicas laterais, mas confirme a ficha técnica do modelo. Para corrediças ocultas/undermount, use a medida específica do fabricante.</p>
+<div class="results">
+<div class="result"><strong id="drawerOuterW">475 mm</strong><span>Largura externa da caixa</span></div>
+<div class="result"><strong id="drawerFrontW">496 mm</strong><span>Largura de cada frente</span></div>
+<div class="result"><strong id="drawerFrontH">296 mm</strong><span>Altura de cada frente</span></div>
+<div class="result"><strong id="drawerSideCut">450 × 120 mm</strong><span>2 laterais por gaveta (comprimento × altura)</span></div>
+<div class="result"><strong id="drawerCrossCut">445 × 120 mm</strong><span>Frente e traseira da caixa (largura × altura)</span></div>
+<div class="result"><strong id="drawerBottomCut">475 × 450 mm</strong><span>Fundo estimado por gaveta</span></div>
+</div>
+<div class="formula" id="drawerSummary" style="margin-top:12px">Resumo de corte da gaveta aparecerá aqui.</div>
+<div class="actions"><button type="button" id="recalculateDrawer">↻ Atualizar valores</button><span class="small" id="drawerUpdateStatus" aria-live="polite">Altere as medidas e toque em atualizar.</span><button id="copyDrawer" class="secondary">Copiar medidas da gaveta</button></div>
+<div class="warning" style="margin-top:12px">A altura da caixa é uma escolha de projeto e deve ser informada antes do corte: o aplicativo usa a altura útil indicada abaixo. A frente é calculada separadamente. Verifique interferências, puxador, espessura do fundo, canaleta, tipo de corrediça e recomendações do fabricante antes de fabricar.</div>
+<div class="field" style="margin-top:12px"><label for="drawerBoxHeight">Altura desejada da lateral da caixa (mm)</label><input id="drawerBoxHeight" type="number" min="30" step="1" value="120"></div>
+</section>
+
+<section class="card"><h2>Observações importantes</h2><div class="warning">O cálculo de K não define sozinho a posição correta da dobradiça. Para uma porta embutida, confirme o modelo (reta/curva/supercurva), o calço/base e a tabela do fabricante. K = 5 mm é um ponto de partida comum em muitos sistemas de caneco 35 mm, não uma regra universal.</div><p class="small">As medidas calculadas são nominais. Confira o esquadro do móvel, a espessura real do material, o acabamento das bordas e a folga desejada antes de cortar. A quantidade e a posição das dobradiças também dependem do peso, altura e largura da porta.</p></section>
+<div class="footer">Calculadora de Portas • funciona offline depois de instalada</div>
+</main>
+<script>
+const ids=['width','height','doors','mount','thickness','side','center','top','bottom','cup','k','hinges','endDistance'];
+const drawerIds=['drawerWidth','drawerHeight','drawerDepth','drawerQty','drawerBoard','slideClearance','frontMount','frontSideGap','frontGap','frontTopGap','frontOverlap','drawerBottomMode','grooveDepth','drawerBoxHeight'];
+const el=id=>document.getElementById(id);const num=id=>Number(el(id).value);const fmt=n=>Number.isFinite(n)?n.toLocaleString('pt-BR',{maximumFractionDigits:1}):'—';
+function updateMountLabels(){const overlay=el('mount').value==='overlay';el('clearanceTitle').textContent=overlay?'2. Sobreposições das portas':'2. Folgas para portas embutidas';el('sideLabel').textContent=overlay?'Sobreposição em cada lateral':'Folga em cada lateral';el('topLabel').textContent=overlay?'Sobreposição superior':'Folga superior';el('bottomLabel').textContent=overlay?'Sobreposição inferior':'Folga inferior';el('clearanceHint').textContent=overlay?'Informe quanto cada porta deve avançar sobre as laterais e quanto deve avançar acima/abaixo do vão. Esses valores dependem da caixa do móvel e da dobradiça escolhida.':'As folgas laterais e verticais são descontadas do vão. A folga entre portas é aplicada entre cada par.';}
+function calculate(){updateMountLabels();const W=num('width'),H=num('height'),N=num('doors'),s=num('side'),g=num('center'),t=num('top'),b=num('bottom'),cup=num('cup'),k=num('k'),hc=num('hinges'),end=num('endDistance'),overlay=el('mount').value==='overlay';
+ if([W,H,N,s,g,t,b,cup,k,hc,end].some(x=>!Number.isFinite(x))||W<=0||H<=0||N<1||N>20||!Number.isInteger(N)||s<0||g<0||t<0||b<0){el('doorW').textContent='Verifique os dados';el('doorH').textContent='Verifique os dados';el('centerHole').textContent='—';el('hingeCount').textContent='—';el('hingePositions').textContent='Confira as dimensões, folgas e quantidade de portas.';el('doorUpdateStatus').textContent='Não atualizado: corrija os campos destacados.';return}
+ const dw=(W+(overlay?2*s:-2*s)-(N-1)*g)/N,dh=H+(overlay?t+b:-(t+b)),center=k+cup/2;
+ el('doorW').textContent=fmt(dw)+' mm';el('doorH').textContent=fmt(dh)+' mm';el('centerHole').textContent=fmt(center)+' mm';el('holeDepth').textContent='Conforme modelo';el('hingeCount').textContent=String(N*hc);
+ let positions=[];if(hc===1)positions=[dh/2];else if(hc===2)positions=[end,dh-end];else{positions=[end];const inner=hc-2;for(let i=1;i<=inner;i++)positions.push(end+(dh-2*end)*i/(inner+1));positions.push(dh-end)}
+ el('hingePositions').innerHTML='<b>Centros das dobradiças medidos a partir do topo de cada porta:</b><br>'+positions.map((p,i)=>`${i+1}ª: ${fmt(p)} mm`).join(' &nbsp; • &nbsp; ')+'<br><span class="small">Distribuição sugerida e simétrica; ajuste conforme peso, fabricante e projeto.</span>';
+ el('doorW').style.color=dw>0?'var(--good)':'#fca5a5';el('doorH').style.color=dh>0?'var(--good)':'#fca5a5';
+}
+document.addEventListener('input',e=>{if(ids.includes(e.target.id))calculate()});document.addEventListener('change',e=>{if(ids.includes(e.target.id))calculate()});el('recalculateDoors').addEventListener('click',()=>{calculate();el('doorUpdateStatus').textContent='Cálculo das portas atualizado manualmente.'});el('copy').addEventListener('click',async()=>{const text=`CALCULADORA DE PORTAS\nVão: ${fmt(num('width'))} x ${fmt(num('height'))} mm\nInstalação: ${el('mount').value==='overlay'?'Sobreposta':'Embutida'}\nPortas: ${num('doors')}\nCorte por porta: ${el('doorW').textContent} x ${el('doorH').textContent}\nFolgas: laterais ${fmt(num('side'))} mm; entre portas ${fmt(num('center'))} mm; superior ${fmt(num('top'))} mm; inferior ${fmt(num('bottom'))} mm\nDobradiça: caneco ${num('cup')} mm; K ${fmt(num('k'))} mm; centro do furo ${el('centerHole').textContent}\nTotal de dobradiças: ${el('hingeCount').textContent}`;try{await navigator.clipboard.writeText(text);el('copy').textContent='Copiado!';setTimeout(()=>el('copy').textContent='Copiar medidas',1800)}catch(e){alert(text)}});
+el('reset').addEventListener('click',()=>{const v={width:900,height:645,doors:2,mount:'inset',thickness:18,side:2,center:2,top:2,bottom:2,cup:35,k:5,hinges:3,endDistance:100};Object.entries(v).forEach(([k,v])=>el(k).value=v);calculate()});el('print').addEventListener('click',()=>window.print());calculate();
+const dnum=id=>Number(el(id).value);
+function calculateDrawer(){
+ const W=dnum('drawerWidth'),H=dnum('drawerHeight'),D=dnum('drawerDepth'),N=dnum('drawerQty'),T=dnum('drawerBoard'),C=dnum('slideClearance'),fs=dnum('frontSideGap'),fg=dnum('frontGap'),ft=dnum('frontTopGap'),ov=dnum('frontOverlap'),groove=dnum('grooveDepth'),boxH=dnum('drawerBoxHeight'),inset=el('frontMount').value==='inset',bottomMode=el('drawerBottomMode').value;
+ if([W,H,D,N,T,C,fs,fg,ft,ov,groove,boxH].some(x=>!Number.isFinite(x))||W<=0||H<=0||D<=0||N<1||N>12||!Number.isInteger(N)||T<=0||C<0||boxH<=0){['drawerOuterW','drawerFrontW','drawerFrontH','drawerSideCut','drawerCrossCut','drawerBottomCut'].forEach(id=>el(id).textContent='Verifique os dados');el('drawerSummary').textContent='Preencha valores válidos e maiores que zero. Confira também a quantidade de gavetas (1 a 12).';el('drawerUpdateStatus').textContent='Não atualizado: corrija os campos.';return}
+ const outer=W-2*C,inner=outer-2*T,crossW=outer-2*T;
+ const frontW=inset?W-2*fs:W+2*ov;
+ const frontH=inset?(H-2*ft-(N-1)*fg)/N:(H+2*ov-(N-1)*fg)/N;
+ const oneFrontH=boxH;
+ const bottomW=bottomMode==='under'?outer:inner+2*groove;
+ const bottomD=bottomMode==='under'?D:D-2*T+2*groove;
+ const fmtD=n=>Number.isFinite(n)?n.toLocaleString('pt-BR',{maximumFractionDigits:1}):'—';
+ const set=(id,v)=>el(id).textContent=v;
+ set('drawerOuterW',fmtD(outer)+' mm');set('drawerFrontW',fmtD(frontW)+' mm');set('drawerFrontH',fmtD(frontH)+' mm');set('drawerSideCut',fmtD(D)+' × '+fmtD(boxH)+' mm');set('drawerCrossCut',fmtD(crossW)+' × '+fmtD(boxH)+' mm');set('drawerBottomCut',fmtD(bottomW)+' × '+fmtD(bottomD)+' mm');
+ const valid=outer>2*T&&frontW>0&&frontH>0&&bottomW>0&&bottomD>0;
+ ['drawerOuterW','drawerFrontW','drawerFrontH','drawerSideCut','drawerCrossCut','drawerBottomCut'].forEach(id=>el(id).style.color=valid?'var(--good)':'#fca5a5');
+ const summary=`POR ${N} GAVETA(S)
+Vão: ${fmtD(W)} × ${fmtD(H)} × ${fmtD(D)} mm
+Caixa por gaveta: largura externa ${fmtD(outer)} mm; profundidade ${fmtD(D)} mm; altura das laterais ${fmtD(boxH)} mm.
+Corte por gaveta: 2 laterais ${fmtD(D)} × ${fmtD(boxH)} mm; 1 frente + 1 traseira ${fmtD(crossW)} × ${fmtD(boxH)} mm; 1 fundo ${fmtD(bottomW)} × ${fmtD(bottomD)} mm (${bottomMode==='under'?'aplicado por baixo':'canaleta, medida estimada'}).
+Frente(s): ${fmtD(frontW)} × ${fmtD(frontH)} mm cada; instalação ${inset?'embutida':'sobreposta'}.
+Folga da corrediça: ${fmtD(C)} mm por lado. MDF caixa: ${fmtD(T)} mm.`;
+ set('drawerSummary',summary.replaceAll('\n','<br>'));el('drawerUpdateStatus').textContent=`Atualizado: folga da corrediça ${fmtD(C)} mm por lado • folgas da frente ${fmtD(fs)} / ${fmtD(fg)} / ${fmtD(ft)} mm`;
+}
+document.addEventListener('input',e=>{if(drawerIds.includes(e.target.id))calculateDrawer()});document.addEventListener('change',e=>{if(drawerIds.includes(e.target.id))calculateDrawer()});el('recalculateDrawer').addEventListener('click',()=>{calculateDrawer();el('drawerUpdateStatus').textContent='Cálculo das gavetas atualizado manualmente.'});
+el('copyDrawer').addEventListener('click',async()=>{const txt=el('drawerSummary').innerText;try{await navigator.clipboard.writeText(txt);el('copyDrawer').textContent='Copiado!';setTimeout(()=>el('copyDrawer').textContent='Copiar medidas da gaveta',1800)}catch(e){alert(txt)}});
+el('drawerBottomMode').addEventListener('change',()=>{el('grooveField').classList.toggle('hidden',el('drawerBottomMode').value!=='groove');calculateDrawer()});
+calculateDrawer();
+let deferredInstallPrompt;
+const installButton=el('installApp');
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  deferredInstallPrompt=event;
+  installButton.classList.remove('hidden');
+});
+installButton.addEventListener('click',async()=>{
+  if(!deferredInstallPrompt)return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  installButton.classList.add('hidden');
+});
+window.addEventListener('appinstalled',()=>{
+  deferredInstallPrompt=null;
+  installButton.classList.add('hidden');
+});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(error=>console.error('Não foi possível registrar o service worker:',error)));
+</script></body></html>

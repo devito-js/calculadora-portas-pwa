@@ -1,0 +1,20 @@
+CALCULADORA DE MÓVEIS — VERSÃO 1.2
+
+Recursos de portas:
+- Medidas do vão em milímetros e quantidade de portas de 1 a 20.
+- Instalação embutida ou sobreposta, folgas e sobreposições configuráveis.
+- MDF, caneco, distância K e distribuição sugerida das dobradiças.
+
+Recursos de gavetas:
+- Cálculo da caixa e da frente/falsa frente separadamente.
+- Quantidade de gavetas empilhadas, largura/altura/profundidade do vão.
+- Espessura do MDF, folga da corrediça por lado e instalação da frente embutida/sobreposta.
+- Medidas de laterais, frente/traseira da caixa e fundo (aplicado por baixo ou em canaleta).
+- Copiar lista de corte.
+
+IMPORTANTE — GAVETAS:
+A folga lateral da corrediça depende do modelo. 12,5 mm por lado é apenas uma referência comum para várias corrediças telescópicas laterais; confirme o catálogo. Corrediças ocultas/undermount exigem medidas específicas. A dimensão do fundo em canaleta é estimada com base na profundidade de canaleta informada. Confira encaixes, recuos, espessura do fundo e método construtivo antes do corte.
+A altura da caixa é definida pelo usuário; a frente é calculada à parte.
+
+PWA: pode ser instalado pelo navegador Android quando publicado em HTTPS e funciona offline após o primeiro carregamento.
+Para testar, abra index.html em um navegador.
