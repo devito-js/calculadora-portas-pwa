@@ -8,11 +8,51 @@
 <title>Calculadora de Móveis</title>
 <style>
 :root{color-scheme:dark;--bg:#0e1422;--panel:#182236;--panel2:#202d45;--text:#f4f6fb;--muted:#aab6ca;--line:#34435e;--accent:#7dd3fc;--good:#86efac}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111b2d,#0b1020 65%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}.wrap{max-width:760px;margin:auto;padding:22px 16px 48px}.head{display:flex;gap:12px;align-items:center;margin-bottom:20px}.head-main{display:flex;gap:12px;align-items:center;flex:1}.head-actions{margin-left:auto}.logo{width:46px;height:46px;border-radius:14px;background:#243b57;display:grid;place-items:center;font-size:25px}.head h1{font-size:22px;margin:0}.head p{margin:3px 0 0;color:var(--muted);font-size:13px}.card{background:rgba(24,34,54,.96);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 28px #0002}.card h2{font-size:16px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;color:var(--muted)}input,select{width:100%;min-height:46px;border:1px solid #465875;border-radius:11px;background:#101a2b;color:var(--text);padding:10px 12px;font:inherit}input:focus,select:focus{outline:2px solid var(--accent);border-color:transparent}.hint{font-size:12px;color:var(--muted);line-height:1.45}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.result{background:#101a2b;border:1px solid var(--line);border-radius:14px;padding:14px}.result strong{display:block;color:var(--good);font-size:25px;font-variant-numeric:tabular-nums}.result span{font-size:12px;color:var(--muted)}.result.wide{grid-column:1/-1}.formula{background:#101a2b;border-radius:12px;padding:12px;font-size:13px;color:#d9e5f6;line-height:1.6}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:12px;padding:12px 16px;font:600 14px system-ui;cursor:pointer;background:var(--accent);color:#082033}button.secondary{background:#2a3953;color:var(--text);border:1px solid var(--line)}.warning{border-left:3px solid #fbbf24;padding:10px 12px;background:#3a2c16;border-radius:8px;color:#fce7b2;font-size:13px;line-height:1.5}.small{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}@media(max-width:420px){.wrap{padding:16px 12px 36px}.card{padding:15px}.head h1{font-size:20px}.head-actions{width:100%}.head-actions button{width:100%}.head{flex-wrap:wrap}}
+
+/* Modern app shell and guided navigation */
+body{background:
+radial-gradient(circle at top left,#26395f66,transparent 38rem),
+linear-gradient(155deg,#10182a,#090d19 68%);
+}
+.wrap{max-width:820px;padding-top:18px}
+.head{padding:4px 2px 12px}
+.head-main{min-width:0}
+.logo{box-shadow:0 10px 28px #7dd3fc22}
+.topnav{position:sticky;top:8px;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;margin:0 0 16px;border:1px solid #ffffff14;border-radius:16px;background:#11192bf2;box-shadow:0 12px 30px #0005;backdrop-filter:blur(14px)}
+.topnav button{padding:10px 8px;border-radius:11px;background:transparent;color:var(--muted);font-size:13px}
+.topnav button.active{background:#7dd3fc;color:#082033;box-shadow:0 6px 18px #7dd3fc32}
+.card{border-color:#ffffff16;border-radius:22px;background:linear-gradient(145deg,#1a2438f7,#151e31f7);box-shadow:0 16px 44px #0003}
+.card h2{display:flex;align-items:center;gap:9px;font-size:17px;color:#fff}
+.card h2::before{content:"";width:4px;height:17px;border-radius:99px;background:var(--accent);box-shadow:0 0 16px #7dd3fc88}
+.grid{gap:14px}
+.field{padding:12px;border:1px solid #ffffff12;border-radius:14px;background:#0d1526a8}
+.field label{color:#c8d2e3}
+input,select{background:#111c30;border-color:#536886;color:#fff}
+.hint{padding:10px 12px;border-radius:12px;background:#0d152680}
+.results{grid-template-columns:repeat(2,minmax(0,1fr))}
+.result{position:relative;overflow:hidden;border-color:#ffffff18;background:linear-gradient(145deg,#111c30,#0d1526)}
+.result:first-child::after,.result:nth-child(2)::after{content:"";position:absolute;right:-18px;bottom:-26px;width:70px;height:70px;border-radius:50%;background:#7dd3fc10}
+.result strong{font-size:27px;letter-spacing:-.02em}
+.formula{border:1px solid #ffffff12;box-shadow:inset 0 1px #ffffff08}
+.warning{border:0;border-left:4px solid #fbbf24;background:#302615}
+.actions button{min-height:44px}
+.footer{padding:10px;color:#8592a8}
+@media(max-width:560px){
+ .wrap{padding:12px 10px 38px}
+ .head-actions{margin-left:58px}
+ #installApp{min-height:40px}
+ .topnav{top:6px}
+ .grid{grid-template-columns:1fr}
+ .field.full,.result.wide{grid-column:auto}
+ .results{grid-template-columns:1fr 1fr}
+ .result strong{font-size:23px}
+}
 </style>
 </head>
 <body><main class="wrap">
 <header class="head"><div class="head-main"><div class="logo">📐</div><div><h1>Calculadora de Móveis</h1><p>Portas • Dobradiças • Gavetas</p></div></div><div class="head-actions"><button type="button" id="installApp" class="secondary hidden">Instalar app</button></div></header>
-<section class="card"><h2>1. Medidas do vão (mm)</h2><div class="grid">
+<nav class="topnav" aria-label="Navegação"><button type="button" class="active" data-target="doorsStart">Portas</button><button type="button" data-target="drawerCalculator">Gavetas</button><button type="button" data-target="observations">Observações</button></nav>
+<section class="card" id="doorsStart"><h2>1. Medidas do vão (mm)</h2><div class="grid">
 <div class="field"><label for="width">Largura total</label><input id="width" type="number" min="1" step="0.5" value="900"></div>
 <div class="field"><label for="height">Altura total</label><input id="height" type="number" min="1" step="0.5" value="645"></div>
 <div class="field"><label for="doors">Quantidade de portas</label><input id="doors" type="number" min="1" max="20" step="1" value="2"></div>
@@ -72,7 +112,7 @@
 <div class="field" style="margin-top:12px"><label for="drawerBoxHeight">Altura desejada da lateral da caixa (mm)</label><input id="drawerBoxHeight" type="number" min="30" step="1" value="120"></div>
 </section>
 
-<section class="card"><h2>Observações importantes</h2><div class="warning">O cálculo de K não define sozinho a posição correta da dobradiça. Para uma porta embutida, confirme o modelo (reta/curva/supercurva), o calço/base e a tabela do fabricante. K = 5 mm é um ponto de partida comum em muitos sistemas de caneco 35 mm, não uma regra universal.</div><p class="small">As medidas calculadas são nominais. Confira o esquadro do móvel, a espessura real do material, o acabamento das bordas e a folga desejada antes de cortar. A quantidade e a posição das dobradiças também dependem do peso, altura e largura da porta.</p></section>
+<section class="card" id="observations"><h2>Observações importantes</h2><div class="warning">O cálculo de K não define sozinho a posição correta da dobradiça. Para uma porta embutida, confirme o modelo (reta/curva/supercurva), o calço/base e a tabela do fabricante. K = 5 mm é um ponto de partida comum em muitos sistemas de caneco 35 mm, não uma regra universal.</div><p class="small">As medidas calculadas são nominais. Confira o esquadro do móvel, a espessura real do material, o acabamento das bordas e a folga desejada antes de cortar. A quantidade e a posição das dobradiças também dependem do peso, altura e largura da porta.</p></section>
 <div class="footer">Calculadora de Portas • funciona offline depois de instalada</div>
 </main>
 <script>
@@ -134,6 +174,13 @@ installButton.addEventListener('click',async()=>{
 window.addEventListener('appinstalled',()=>{
   deferredInstallPrompt=null;
   installButton.classList.add('hidden');
+});
+document.querySelectorAll('.topnav button').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.topnav button').forEach(item=>item.classList.remove('active'));
+    button.classList.add('active');
+    document.getElementById(button.dataset.target)?.scrollIntoView({behavior:'smooth',block:'start'});
+  });
 });
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(error=>console.error('Não foi possível registrar o service worker:',error)));
 </script></body></html>
