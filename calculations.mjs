@@ -50,4 +50,21 @@ export function calculateDrawers(input){
   return{errors,outer,inner,crossWidth,bottomWidth,bottomDepth,frontWidth,frontHeight};
 }
 
+export function calculateSlidingDoors(input){
+  const errors=[];
+  const required=['openingWidth','openingHeight','panels','overlap','sideClearance','topClearance','bottomClearance','trackAllowance'];
+  for(const key of required){if(!Number.isFinite(input[key]))errors.push(`Informe ${key}.`);}
+  if(errors.length)return{errors};
+  if(input.openingWidth<=0||input.openingHeight<=0)errors.push('Largura e altura devem ser maiores que zero.');
+  if(!Number.isInteger(input.panels)||input.panels<1||input.panels>6)errors.push('Quantidade de folhas deve estar entre 1 e 6.');
+  if([input.overlap,input.sideClearance,input.topClearance,input.bottomClearance,input.trackAllowance].some(value=>value<0))errors.push('Medidas não podem ser negativas.');
+  const usableWidth=input.openingWidth-2*input.sideClearance;
+  const panelWidth=(usableWidth+(input.panels-1)*input.overlap)/input.panels;
+  const panelHeight=input.openingHeight-input.topClearance-input.bottomClearance-input.trackAllowance;
+  const trackLength=input.openingWidth+2*input.trackAllowance;
+  if(panelWidth<=0||panelHeight<=0)errors.push('A combinação de folgas excede o vão disponível.');
+  if(errors.length)return{errors};
+  return{errors,panelWidth,panelHeight,trackLength,usableWidth};
+}
+
 export const formatNumber=(value)=>Number.isFinite(value)?value.toLocaleString('pt-BR',{maximumFractionDigits:1}):'—';

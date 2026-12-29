@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {calculateDoors,calculateDrawers} from '../calculations.mjs';
+import {calculateDoors,calculateDrawers,calculateSlidingDoors} from '../calculations.mjs';
 
 test('porta embutida calcula largura e altura esperadas',()=>{
   const result=calculateDoors({width:900,height:645,doors:2,mount:'inset',side:2,center:2,top:2,bottom:2,cup:35,k:5,hinges:3,endDistance:100});
@@ -34,5 +34,18 @@ test('gaveta embutida calcula medidas principais',()=>{
 
 test('gaveta rejeita quantidade inválida',()=>{
   const result=calculateDrawers({width:500,height:300,depth:450,qty:13,board:15,slideClearance:12.5,frontMount:'inset',frontSideGap:2,frontGap:2,frontTopGap:2,frontOverlap:15,bottomMode:'under',grooveDepth:8,boxHeight:120});
+  assert.ok(result.errors.length>0);
+});
+
+test('portas de correr calcula folhas e trilho',()=>{
+  const result=calculateSlidingDoors({openingWidth:2400,openingHeight:2100,panels:2,overlap:30,sideClearance:10,topClearance:10,bottomClearance:20,trackAllowance:40});
+  assert.deepEqual(result.errors,[]);
+  assert.equal(result.panelWidth,1205);
+  assert.equal(result.panelHeight,2030);
+  assert.equal(result.trackLength,2480);
+});
+
+test('portas de correr rejeita vão inválido',()=>{
+  const result=calculateSlidingDoors({openingWidth:100,openingHeight:100,panels:6,overlap:100,sideClearance:20,topClearance:30,bottomClearance:30,trackAllowance:40});
   assert.ok(result.errors.length>0);
 });

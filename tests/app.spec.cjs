@@ -23,7 +23,7 @@ test('layout móvel e abas estão acessíveis',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/');
   await expect(page.getByRole('navigation',{name:'Calculadoras'})).toBeVisible();
-  await expect(page.getByRole('button',{name:'Portas'})).toHaveAttribute('aria-selected','true');
+  await expect(page.getByRole('button',{name:'Portas',exact:true})).toHaveAttribute('aria-selected','true');
   await page.getByRole('button',{name:'Gavetas'}).click();
   await expect(page.getByRole('button',{name:'Gavetas'})).toHaveAttribute('aria-selected','true');
 });
@@ -34,4 +34,12 @@ test('abre a ferramenta de esquemas',async({page})=>{
   await expect(page.locator('#schematics')).toBeVisible();
   await expect(page.locator('#schematicCanvas')).toBeVisible();
   await expect(page.getByRole('button',{name:'Caneta'})).toBeVisible();
+});
+
+test('abre portas de correr e calcula folhas',async({page})=>{
+  await page.goto('/');
+  await page.getByRole('button',{name:'Portas de correr'}).click();
+  await expect(page.locator('#slidingDoors')).toBeVisible();
+  await expect(page.locator('#slidingPanelW')).toHaveText('1.205 mm');
+  await expect(page.locator('#slidingTrackLength')).toHaveText('2.480 mm');
 });

@@ -1,10 +1,11 @@
-import {calculateDoors,calculateDrawers,formatNumber} from './calculations.mjs';
+import {calculateDoors,calculateDrawers,calculateSlidingDoors,formatNumber} from './calculations.mjs';
 import {initSchematics} from './schematics.mjs';
 
 const $=id=>document.getElementById(id);
 const doorIds=['width','height','doorQty','mount','thickness','side','center','top','bottom','cup','k','hinges','endDistance'];
 const drawerIds=['drawerWidth','drawerHeight','drawerDepth','drawerQty','drawerBoard','drawerBoxHeight','slideClearance','frontMount','frontSideGap','frontGap','frontTopGap','frontOverlap','drawerBottomMode','grooveDepth'];
-const allIds=[...doorIds,...drawerIds,'projectName'];
+const slidingIds=['slidingWidth','slidingHeight','slidingPanels','slidingOverlap','slidingSide','slidingTop','slidingBottom','slidingTrack'];
+const allIds=[...doorIds,...drawerIds,...slidingIds,'projectName'];
 const presetsKey='calculadora-moveis-presets-v1';
 const stateKey='calculadora-moveis-state-v1';
 const historyKey='calculadora-moveis-history-v1';
@@ -99,8 +100,28 @@ function calculateAndRenderDrawers(){
   $('drawerCutList').textContent=`GAVETAS (${input.qty})\nPor gaveta:\n2 laterais: ${formatNumber(input.depth)} × ${formatNumber(input.boxHeight)} mm\n1 frente + 1 traseira da caixa: ${formatNumber(result.crossWidth)} × ${formatNumber(input.boxHeight)} mm\n1 fundo: ${formatNumber(result.bottomWidth)} × ${formatNumber(result.bottomDepth)} mm\nFrente/falsa frente: ${formatNumber(result.frontWidth)} × ${formatNumber(result.frontHeight)} mm\nCaixa externa: ${formatNumber(result.outer)} mm`;
 }
 
-function updateAll(){calculateAndRenderDoors();calculateAndRenderDrawers();saveState();}
-for(const id of [...doorIds,...drawerIds]){
+function calculateAndRenderSliding(){
+  const input={openingWidth:number('slidingWidth'),openingHeight:number('slidingHeight'),panels:number('slidingPanels'),overlap:number('slidingOverlap'),sideClearance:number('slidingSide'),topClearance:number('slidingTop'),bottomClearance:number('slidingBottom'),trackAllowance:number('slidingTrack')};
+  const result=calculateSlidingDoors(input);
+  if(result.errors.length){
+    $('slidingErrors').textContent=result.errors.join(' ');
+    $('slidingStatus').textContent='Revisar medidas';
+    ['slidingPanelW','slidingPanelH','slidingTrackLength','slidingUsableW'].forEach(id=>$(id).textContent='—');
+    $('slidingSummary').textContent='Corrija os campos destacados.';
+    return;
+  }
+  $('slidingErrors').textContent='';
+  $('slidingStatus').textContent='Calculado automaticamente';
+  $('slidingPanelW').textContent=`${formatNumber(result.panelWidth)} mm`;
+  $('slidingPanelH').textContent=`${formatNumber(result.panelHeight)} mm`;
+  $('slidingTrackLength').textContent=`${formatNumber(result.trackLength)} mm`;
+  $('slidingUsableW').textContent=`${formatNumber(result.usableWidth)} mm`;
+  $('slidingSummary').innerHTML=`${input.panels} folha(s): ${formatNumber(result.panelWidth)} × ${formatNumber(result.panelHeight)} mm; sobreposição ${formatNumber(input.overlap)} mm por junta.`;
+  $('slidingCutList').textContent=`PORTAS DE CORRER (${input.panels})\nVão: ${formatNumber(input.openingWidth)} × ${formatNumber(input.openingHeight)} mm\nFolhas: ${formatNumber(result.panelWidth)} × ${formatNumber(result.panelHeight)} mm cada\nTrilho sugerido: ${formatNumber(result.trackLength)} mm\nSobreposição: ${formatNumber(input.overlap)} mm\nFolgas laterais: ${formatNumber(input.sideClearance)} mm por lado`;
+}
+
+function updateAll(){calculateAndRenderDoors();calculateAndRenderDrawers();calculateAndRenderSliding();saveState();}
+for(const id of [...doorIds,...drawerIds,...slidingIds]){
   $(id)?.addEventListener('input',updateAll);$(id)?.addEventListener('change',updateAll);
 }
 $('projectName').addEventListener('input',saveState);
@@ -151,6 +172,10 @@ const doorDefaults={width:900,height:645,doorQty:2,mount:'inset',thickness:18,si
 const drawerDefaults={drawerWidth:500,drawerHeight:300,drawerDepth:450,drawerQty:1,drawerBoard:15,drawerBoxHeight:120,slideClearance:12.5,frontMount:'inset',frontSideGap:2,frontGap:2,frontTopGap:2,frontOverlap:15,drawerBottomMode:'under',grooveDepth:8};
 $('resetDoors').addEventListener('click',()=>{Object.entries(doorDefaults).forEach(([id,value])=>$(id).value=value);updateAll();toast('Valores de portas restaurados');});
 $('resetDrawers').addEventListener('click',()=>{Object.entries(drawerDefaults).forEach(([id,value])=>$(id).value=value);updateAll();toast('Valores de gavetas restaurados');});
+const slidingDefaults={slidingWidth:2400,slidingHeight:2100,slidingPanels:2,slidingOverlap:30,slidingSide:10,slidingTop:10,slidingBottom:20,slidingTrack:40};
+$('resetSliding').addEventListener('click',()=>{Object.entries(slidingDefaults).forEach(([id,value])=>$(id).value=value);updateAll();toast('Valores de correr restaurados');});
+$('copySliding').addEventListener('click',()=>copyText($('slidingCutList').textContent,$('copySliding')));
+$('printSliding').addEventListener('click',()=>window.print());
 
 let deferredInstallPrompt;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;$('installApp').classList.remove('hidden');});

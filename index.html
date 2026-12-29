@@ -39,6 +39,7 @@
 
     <nav class="tabs" aria-label="Calculadoras">
       <button type="button" class="tab active" data-tab="doorsPanel" aria-selected="true">Portas</button>
+      <button type="button" class="tab" data-tab="slidingDoors" aria-selected="false">Portas de correr</button>
       <button type="button" class="tab" data-tab="drawers" aria-selected="false">Gavetas</button>
       <button type="button" class="tab" data-tab="schematics" aria-selected="false">Esquemas</button>
       <button type="button" class="tab" data-tab="notes" aria-selected="false">Observações</button>
@@ -92,6 +93,40 @@
             <button type="button" id="copyDoors" class="button">Copiar medidas</button>
             <button type="button" id="resetDoors" class="button secondary">Restaurar</button>
             <button type="button" id="printDoors" class="button secondary">Imprimir</button>
+          </div>
+        </section>
+      </section>
+
+      <section id="slidingDoors" class="tab-panel" role="tabpanel" hidden>
+        <section class="card">
+          <h2>Medidas do vão de correr</h2>
+          <div class="grid">
+            <div class="field"><label for="slidingWidth">Largura do vão (mm)</label><input id="slidingWidth" type="number" min="1" step="0.5" value="2400"></div>
+            <div class="field"><label for="slidingHeight">Altura do vão (mm)</label><input id="slidingHeight" type="number" min="1" step="0.5" value="2100"></div>
+            <div class="field"><label for="slidingPanels">Quantidade de folhas</label><input id="slidingPanels" type="number" min="1" max="6" step="1" value="2"></div>
+            <div class="field"><label for="slidingOverlap">Sobreposição entre folhas (mm)</label><input id="slidingOverlap" type="number" min="0" step="0.5" value="30"></div>
+            <div class="field"><label for="slidingSide">Folga lateral por lado (mm)</label><input id="slidingSide" type="number" min="0" step="0.5" value="10"></div>
+            <div class="field"><label for="slidingTop">Folga superior (mm)</label><input id="slidingTop" type="number" min="0" step="0.5" value="10"></div>
+            <div class="field"><label for="slidingBottom">Folga inferior (mm)</label><input id="slidingBottom" type="number" min="0" step="0.5" value="20"></div>
+            <div class="field"><label for="slidingTrack">Reserva de trilho/roldana (mm)</label><input id="slidingTrack" type="number" min="0" step="0.5" value="40"></div>
+          </div>
+          <p class="hint">A largura das folhas considera sobreposição. Confirme trilho, encaixes, folgas e percurso das roldanas com o fabricante.</p>
+        </section>
+        <section class="card results-card">
+          <div class="section-heading"><h2>Resultado</h2><span id="slidingStatus" class="status">Calculado automaticamente</span></div>
+          <div id="slidingErrors" class="errors" role="alert"></div>
+          <div class="results">
+            <div class="result primary"><strong id="slidingPanelW">1185 mm</strong><span>Largura por folha</span></div>
+            <div class="result primary"><strong id="slidingPanelH">2030 mm</strong><span>Altura por folha</span></div>
+            <div class="result"><strong id="slidingTrackLength">2480 mm</strong><span>Comprimento sugerido do trilho</span></div>
+            <div class="result"><strong id="slidingUsableW">2380 mm</strong><span>Largura útil interna</span></div>
+          </div>
+          <div class="formula" id="slidingSummary"></div>
+          <details class="cut-list"><summary>Lista de corte</summary><pre id="slidingCutList"></pre></details>
+          <div class="mobile-actions">
+            <button type="button" id="copySliding" class="button">Copiar medidas</button>
+            <button type="button" id="resetSliding" class="button secondary">Restaurar</button>
+            <button type="button" id="printSliding" class="button secondary">Imprimir</button>
           </div>
         </section>
       </section>

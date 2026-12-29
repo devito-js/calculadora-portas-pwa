@@ -11,7 +11,7 @@ button{cursor:pointer}
 h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 14px}.brand p{margin:3px 0 0;color:var(--muted);font-size:13px}
 .project-bar{display:grid;grid-template-columns:auto 1fr auto auto auto auto;align-items:center;gap:8px;padding:10px;margin-bottom:12px;border:1px solid #ffffff16;border-radius:16px;background:#11192bd9}
 .project-bar label{font-size:13px;color:var(--muted)}.project-bar input{min-width:120px}.project-bar select{max-width:150px}
-.tabs{position:sticky;top:8px;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;margin-bottom:16px;border:1px solid #ffffff14;border-radius:16px;background:#11192bf2;box-shadow:0 12px 30px #0005;backdrop-filter:blur(14px)}
+.tabs{position:sticky;top:8px;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(80px,1fr));gap:6px;padding:6px;margin-bottom:16px;border:1px solid #ffffff14;border-radius:16px;background:#11192bf2;box-shadow:0 12px 30px #0005;backdrop-filter:blur(14px);overflow-x:auto}
 .tab{padding:11px 8px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-weight:700}.tab.active{background:var(--accent);color:var(--accent-dark);box-shadow:0 6px 18px #7dd3fc32}
 .tab-panel[hidden]{display:none}
 .card{margin:14px 0;padding:18px;border:1px solid #ffffff16;border-radius:22px;background:linear-gradient(145deg,#1a2438f7,#151e31f7);box-shadow:0 16px 44px #0003}
