@@ -1,4 +1,5 @@
 import {calculateDoors,calculateDrawers,formatNumber} from './calculations.mjs';
+import {initSchematics} from './schematics.mjs';
 
 const $=id=>document.getElementById(id);
 const doorIds=['width','height','doorQty','mount','thickness','side','center','top','bottom','cup','k','hinges','endDistance'];
@@ -176,4 +177,4 @@ if('serviceWorker' in navigator){
   });
 }
 
-loadState();refreshPresets();refreshHistory();updateAll();updateOnlineStatus();
+loadState();refreshPresets();refreshHistory();updateAll();updateOnlineStatus();initSchematics();

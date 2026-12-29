@@ -1,5 +1,5 @@
-const CACHE='calculadora-portas-v9';
-const FILES=['./','./index.html','./styles.css','./app.mjs','./calculations.mjs','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
+const CACHE='calculadora-portas-v10';
+const FILES=['./','./index.html','./styles.css','./app.mjs','./calculations.mjs','./schematics.mjs','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('message',event=>{

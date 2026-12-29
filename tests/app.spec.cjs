@@ -27,3 +27,11 @@ test('layout móvel e abas estão acessíveis',async({page})=>{
   await page.getByRole('button',{name:'Gavetas'}).click();
   await expect(page.getByRole('button',{name:'Gavetas'})).toHaveAttribute('aria-selected','true');
 });
+
+test('abre a ferramenta de esquemas',async({page})=>{
+  await page.goto('/');
+  await page.getByRole('button',{name:'Esquemas'}).click();
+  await expect(page.locator('#schematics')).toBeVisible();
+  await expect(page.locator('#schematicCanvas')).toBeVisible();
+  await expect(page.getByRole('button',{name:'Caneta'})).toBeVisible();
+});

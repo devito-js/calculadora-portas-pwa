@@ -40,6 +40,7 @@
     <nav class="tabs" aria-label="Calculadoras">
       <button type="button" class="tab active" data-tab="doorsPanel" aria-selected="true">Portas</button>
       <button type="button" class="tab" data-tab="drawers" aria-selected="false">Gavetas</button>
+      <button type="button" class="tab" data-tab="schematics" aria-selected="false">Esquemas</button>
       <button type="button" class="tab" data-tab="notes" aria-selected="false">Observações</button>
     </nav>
 
@@ -137,6 +138,28 @@
             <button type="button" id="resetDrawers" class="button secondary">Restaurar</button>
             <button type="button" id="printDrawers" class="button secondary">Imprimir</button>
           </div>
+        </section>
+      </section>
+
+      <section id="schematics" class="tab-panel" role="tabpanel" hidden>
+        <section class="card">
+          <h2>Fotos e esquemas anotados</h2>
+          <p class="hint">Envie uma foto ou esquema, faça anotações e exporte a imagem final.</p>
+          <div class="schematic-tools" role="toolbar" aria-label="Ferramentas de anotação">
+            <label class="button secondary upload-button" for="schematicUpload">Enviar imagem</label>
+            <input id="schematicUpload" type="file" accept="image/*" hidden>
+            <button type="button" id="schematicPen" class="button active-tool">Caneta</button>
+            <button type="button" id="schematicText" class="button secondary">Texto</button>
+            <label for="schematicColor">Cor</label>
+            <input id="schematicColor" type="color" value="#ff5252" aria-label="Cor da anotação">
+            <button type="button" id="schematicUndo" class="button secondary">Desfazer</button>
+            <button type="button" id="schematicRedo" class="button secondary">Refazer</button>
+            <button type="button" id="schematicClear" class="button secondary">Limpar</button>
+            <button type="button" id="schematicSave" class="button">Salvar</button>
+            <button type="button" id="schematicExport" class="button secondary">Exportar PNG</button>
+          </div>
+          <div class="schematic-status" id="schematicStatus" role="status"></div>
+          <canvas id="schematicCanvas" width="1200" height="800" aria-label="Área para anotação de fotos e esquemas"></canvas>
         </section>
       </section>
 
